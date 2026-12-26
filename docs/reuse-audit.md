@@ -1,5 +1,7 @@
 # Reuse audit — 2026-12-26
 
+This is the pre-test audit. Subsequent macOS hardware results and the separate AGPL calibration experiment are documented in [hardware test notes](hardware-test-2026-12-26.md); the current Home Assistant status is in [the HA lab plan](home-assistant-lab.md).
+
 ## Decision
 Reuse existing software, no reverse engineering from scratch. Two complementary projects:
 1. [Gadgetbridge](https://gadgetbridge.org/gadgets/wearables/lenovo/) covers local pairing, time synchronization, physical-hand calibration, alarms (limited testing), goal and notifications. [Stable Android download](https://f-droid.org/packages/nodomain.freeyourgadget.gadgetbridge/). Support since 0.29.0 (August 2018), still listed. Native iOS/macOS/Linux ports not provided by upstream (see https://gadgetbridge.org/faq/).
@@ -15,6 +17,6 @@ No ready iOS/macOS GUI or HA integration specifically for Watch 9 found in curre
 - Otherwise use reviewed, pinned Python CLI on local Mac/Windows/Linux with BLE; author only confirms Windows. First confirm model and battery, then sync only owned watch. Verify actual hands (not just reported time) and persistence after disconnect. If hands remain offset, add only calibration feature once licensing and implementation are clear.
 - If standalone watch is all owner wants, stop here; no further app needed.
 - If HA required, adapt MIT protocol client to use HA managed connectable BLEDevice and proxy client, not direct scan/global Bluetooth. Expose status and sync service; add explicit observed-hands calibration UI only if needed. No independent iOS app unless remote-from-home BLE control desired; HA mobile UI is sufficient for sync at home.
-- No code has been executed against the watch, no HA modifications, no fork/vendor code imported.
+- At the time of this audit no code had been executed against the watch. Subsequent tests used upstream helpers and a separate calibration experiment; see the session update above. No HA modifications were made.
 
 Sources: upstream repo files at pinned commit above; Gadgetbridge current device docs and archived GitHub mirror implementation; F-Droid current listing; original vendor availability reported by AppBrain https://www.appbrain.com/app/lenovo-watch/com.pmpd.dmap.lenovo (removed from Google Play on 2020-03-25).
