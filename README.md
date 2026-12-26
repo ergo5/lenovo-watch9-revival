@@ -15,6 +15,9 @@ Local-first revival of an apparently discontinued hybrid watch. Owner has confir
 ## Existing work
 [Gadgetbridge Lenovo support](https://freeyourgadget.codeberg.page/gadgetbridge_org/gadgets/wearables/lenovo/) documents vendor-free pairing, time calibration/sync, notifications, alarms (limited testing) and step goal. PR #1190 is referenced there. Use Android as the ready-to-use baseline (especially for manual hand calibration). [Historical setup](https://www.tabletowo.pl/lenovo-watch-9-apliakcja-pierwsze-wrazenia/) describes advertising name Watch 9, physical pairing confirmation, and entering the time actually shown by the hands. Check battery type before replacement (CR2032 reported). No date display should be assumed: the Watch 9 is analog and has no screen.
 
+## Implementation plan
+See [the phased implementation plan](docs/implementation-plan.md) for estimates, acceptance gates, and next hands-on steps. Community feedback, Issues and PRs are welcome; redact device IDs and private data. Proposed project license: MIT (pending confirmation and upstream compliance).
+
 ## Roadmap
 1. Compare physical details; check if hands move; discover local name, service UUIDs, firmware and battery if exposed.
 2. Test current Gadgetbridge on Android; record pairing and calibration results.
