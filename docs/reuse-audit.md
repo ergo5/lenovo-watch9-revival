@@ -1,0 +1,20 @@
+# Reuse audit — 2026-12-26
+
+## Decision
+Reuse existing software, no reverse engineering from scratch. Two complementary projects:
+1. [Gadgetbridge](https://gadgetbridge.org/gadgets/wearables/lenovo/) covers local pairing, time synchronization, physical-hand calibration, alarms (limited testing), goal and notifications. [Stable Android download](https://f-droid.org/packages/nodomain.freeyourgadget.gadgetbridge/). Support since 0.29.0 (August 2018), still listed. Native iOS/macOS/Linux ports not provided by upstream (see https://gadgetbridge.org/faq/).
+2. [TheArqsz/lenovo-watch9-ble](https://github.com/TheArqsz/lenovo-watch9-ble) created 2026-10-25, last push 2026-12-06. Review pinned to 16ef781be4a1bae0160611c587ae80a6a2494111. Read source, README, PROTOCOL.md, LICENSE, requirements.txt. MIT (Copyright 2026 Arqsz); preserve notice when incorporating. Python/Bleak CLI, author tested Windows 11. P1015 C007 firmware 0.4.0 live captures show authorization, battery status and time setting, not proof on our physical unit. Other commands are mapped, not all physically validated. No need to disassemble app or recapture before trying documented actions. The tool has separate C001 transport but many dashboard commands still use C007; do not assume C001 completeness.
+
+## Missing or uncertain
+Python CLI has an internal date/time setter but does not implement observed-hand calibration, despite a hand correction command catalogue in PROTOCOL.md. Gadgetbridge's [Watch9DeviceSupport.java](https://github.com/Freeyourgadget/Gadgetbridge/blob/master/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/watch9/Watch9DeviceSupport.java) shows an explicit calibration mode, keep-alive, hand position derived from observed HH:MM:SS, matching response and time setter. Its battery handling reports low/normal rather than percentage. Audit applicable AGPL/GPL licensing before copying any Gadgetbridge code; do not mix it into an MIT project without compliance.
+Python code currently uses a broad manufacturer-data filter and auto-selects one candidate; require explicit owner identity and validate advertisement model + actual service/characteristic before writes. Some setters treat any sequence-matched reply as success, so validate ACK status and read back/visually check. On macOS use peripheral UUID, not MAC. Run in isolated venv, review dependency pin and source before executing. No random writes or firmware updates.
+No ready iOS/macOS GUI or HA integration specifically for Watch 9 found in current search. This is not a claim none exists. Older LenovoWatchMOD (https://github.com/erap320/LenovoWatchMOD) redistributes modified APKs, last push 2020, not preferred. Historical iPowerful app mentioned in https://forum.jdtech.pl/Watek-lenovo-watch-9-analogowy-zegarek-z-funkcjami-bluetooth; current availability/function not verified, not needed.
+
+## Test order
+- If Android available: Gadgetbridge can immediately test full manual calibration.
+- Otherwise use reviewed, pinned Python CLI on local Mac/Windows/Linux with BLE; author only confirms Windows. First confirm model and battery, then sync only owned watch. Verify actual hands (not just reported time) and persistence after disconnect. If hands remain offset, add only calibration feature once licensing and implementation are clear.
+- If standalone watch is all owner wants, stop here; no further app needed.
+- If HA required, adapt MIT protocol client to use HA managed connectable BLEDevice and proxy client, not direct scan/global Bluetooth. Expose status and sync service; add explicit observed-hands calibration UI only if needed. No independent iOS app unless remote-from-home BLE control desired; HA mobile UI is sufficient for sync at home.
+- No code has been executed against the watch, no HA modifications, no fork/vendor code imported.
+
+Sources: upstream repo files at pinned commit above; Gadgetbridge current device docs and archived GitHub mirror implementation; F-Droid current listing; original vendor availability reported by AppBrain https://www.appbrain.com/app/lenovo-watch/com.pmpd.dmap.lenovo (removed from Google Play on 2020-03-25).
