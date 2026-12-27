@@ -1,5 +1,7 @@
 # Implementation plan — 2026-12-26
 
+**Session update:** P1015 firmware 0.2.0 was identified on macOS and the owner reported matching hands after one calibration experiment. The 24-hour and repeat-calibration gates remain open. The next requested priority is a Home Assistant laboratory integration and iPhone Companion UI; see [hardware results](hardware-test-2026-12-26.md) and [HA lab plan](home-assistant-lab.md). The estimates and stages below remain planning guidance, not a claim that the later stages are implemented.
+
 ## Goals and priority
 - P0: revive the actual watch and independently verify analog time, without vendor cloud or new firmware. Reuse existing tools first.
 - P1: reusable local protocol client and optional HA integration (only if useful after P0).
@@ -49,4 +51,4 @@
 - Recommend MIT for original project code, subject to owner approval and upstream compatibility; a public repository without license is not automatically open-source. Before merging/copying code, settle license and maintain attribution, especially for Gadgetbridge-derived material. No upstream code currently imported.
 - Use branches and PRs for changes; add automated tests for protocol logic when code exists; hardware acceptance remains manual. Version tags only for tested behavior; release notes must list known limitations.
 - No factory reset or OTA/firmware writes planned, no public exposing of HA endpoints.
-- See README, docs/reuse-audit.md and docs/ios-feasibility.md. Current state: research and planning only, physical experiment pending.
+- See README, docs/reuse-audit.md and docs/ios-feasibility.md. Physical test results and outstanding checks are recorded in docs/hardware-test-2026-12-26.md.
